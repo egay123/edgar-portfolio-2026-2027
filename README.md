@@ -2,8 +2,6 @@
 
 UI/UX Designer & Art Director based in Davao City, Philippines. 7+ years across product design, web, branding and esports media.
 
-**Live site:** [your-site.vercel.app](https://your-site.vercel.app)
-
 ## Selected work
 
 | # | Project | Type | Year |
