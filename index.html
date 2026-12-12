@@ -6,10 +6,15 @@
 <meta name="description" content="Edgar Gusila Jr. — UI/UX Designer & Art Director. Case studies in product, web and brand design.">
 <meta name="theme-color" content="#0e0e0e">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://edgargusila.vercel.app/">
+<meta property="og:image" content="https://edgargusila.vercel.app/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Edgar Gusila Jr. — UI/UX Designer & Art Director">
 <meta property="og:description" content="Edgar Gusila Jr. — UI/UX Designer & Art Director. Case studies in product, web and brand design.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e0e0e'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23e8e6e0' stroke-width='2'/%3E%3Ctext x='32' y='40' font-family='monospace' font-size='20' fill='%23e8e6e0' text-anchor='middle'%3EEG%3C/text%3E%3C/svg%3E">
-<title>Edgar Gusila Jr.</title>
+<title>Edgar Gusila Jr. — UI/UX Designer & Art Director</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400&display=swap">
@@ -61,7 +66,15 @@ body.lb-on::after{opacity:0}
 /* ---------- rail ---------- */
 .side{background:var(--bg-panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:28px 24px 24px;min-height:0;position:relative;z-index:5}
 .side-top{display:flex;flex-direction:column;gap:22px}
-.brand{display:inline-flex;color:var(--fg);width:max-content}
+.brand{display:block;color:var(--fg);width:100%}
+.brand .mark{display:none}
+.rail-portrait{position:relative;display:block;overflow:hidden;background:var(--bg-raised)}
+.rail-portrait::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,color-mix(in srgb,var(--bg-stage) 38%,transparent) 2px 3px);transition:opacity .8s}
+.rail-photo{display:block;width:100%;height:auto;aspect-ratio:251/304;max-height:max(120px, calc(100dvh - 560px));object-fit:cover;object-position:50% 35%;filter:grayscale(1) contrast(1.12) brightness(.88);transition:filter .8s var(--ease),transform 1.2s var(--ease)}
+.brand:hover .rail-photo{filter:grayscale(0) contrast(1) brightness(1);transform:scale(1.02)}
+.brand:hover .rail-portrait::after{opacity:.25}
+.side-top .ident{order:-1}
+.side-top{gap:20px}
 .mark{display:block;width:32px;height:32px}
 .mark text{font-family:var(--font-mono)}
 .name{margin:0;font-size:21px;font-weight:500;letter-spacing:-.025em;line-height:1.1}
@@ -70,6 +83,7 @@ body.lb-on::after{opacity:0}
 .intro{display:grid;gap:8px;margin-top:14px;max-width:30ch;color:var(--fg-2);font-size:13px;line-height:1.5}
 .intro p{margin:0}
 .intro-sheet{display:none}
+.intro-rail{display:none}
 .side-nav{margin-top:auto;display:flex;flex-direction:column;gap:28px}
 .clock{display:flex;justify-content:space-between;gap:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
 .clock b{font-weight:400;color:var(--fg-2)}
@@ -110,6 +124,22 @@ body.lb-on::after{opacity:0}
 .r-head{position:absolute;left:50%;top:50%;z-index:3;display:grid;justify-items:center;gap:10px;text-align:center;pointer-events:none;will-change:transform,opacity}
 .r-head .t-label-s{margin:0;padding-left:.08em;color:var(--fg-3);font-variant-numeric:tabular-nums}
 .r-title{margin:0;font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;color:var(--fg)}
+.r-intro{position:absolute;left:50%;top:50%;z-index:3;width:min(100% - 48px, calc(var(--cw) + 8px));display:grid;justify-items:center;gap:0;text-align:center;pointer-events:none;will-change:transform,opacity}
+.ri-k{margin:0;color:var(--fg-2);font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.2}
+.ri-h{margin:clamp(18px,calc(var(--cw) * .05),28px) 0 clamp(20px,calc(var(--cw) * .056),30px);font-size:clamp(26px,calc(var(--cw) * .094),56px);font-weight:500;letter-spacing:-.035em;line-height:.94;color:var(--fg);text-wrap:balance}
+.ri-p{margin:0;max-width:calc(var(--cw) - 24px);color:var(--fg-2);font-size:15px;line-height:1.5;letter-spacing:-.005em;text-wrap:pretty}
+.r-mark,.r-cue{position:absolute;left:50%;top:50%;z-index:3;pointer-events:none;will-change:transform,opacity}
+.r-mark{width:62px;height:62px;color:var(--fg)}
+.r-mark svg{display:block;width:100%;height:100%}
+.r-cue{display:grid;justify-items:center;gap:12px;color:var(--fg-2);white-space:nowrap}
+.r-cue svg{display:block;overflow:visible}
+.r-cue .chev{opacity:.2;animation:cueChev 1.6s linear infinite}
+.r-cue .chev + .chev{animation-delay:.3s}
+@keyframes cueChev{0%{opacity:.2}25%{opacity:1}55%{opacity:.2}100%{opacity:.2}}
+.frame .br,.frame .idx{opacity:var(--fo,1)}
+.frame .xh,.frame .gl.h{opacity:var(--fh,1)}
+.d-av{display:inline-flex;align-items:center;gap:8px;color:var(--fg)}
+.av{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent);flex:none}
 .card{position:absolute;left:50%;top:50%;width:var(--cw);height:var(--ch);margin:calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2);padding:0;border:0;background:var(--bg-raised);overflow:hidden;cursor:pointer;will-change:transform,opacity;transform-origin:center;--g:1}
 .card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;filter:grayscale(var(--g)) brightness(calc(1 - var(--g) * .32)) contrast(calc(1 + var(--g) * .08));transition:transform 1s var(--ease);pointer-events:none;-webkit-user-drag:none}
 .card.is-active:hover img,.card.is-active:hover .ph,.card.is-active:hover .nf-w{transform:scale(1.035)}
@@ -156,7 +186,7 @@ body.lb-on::after{opacity:0}
 .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:4;color:var(--fg-3);display:flex;align-items:center;gap:10px;margin:0;transition:opacity .6s}
 .hint::after{content:"";width:28px;height:1px;background:var(--fg-3);transform-origin:left;animation:hintline 1.8s var(--ease) infinite}
 @keyframes hintline{0%{transform:scaleX(0)}60%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
-.hint.gone{opacity:0}
+.hint.gone,.hint.at-intro{opacity:0}
 
 .ctag{position:fixed;left:0;top:0;z-index:60;pointer-events:none;padding:6px 9px;background:var(--fg);color:var(--fg-inverse);opacity:0;transform:translate3d(var(--x,0),var(--y,0),0) translate(14px,14px) scale(.85);transition:opacity .2s,transform .2s var(--ease)}
 .ctag.on{opacity:1;transform:translate3d(var(--x,0),var(--y,0),0) translate(14px,14px)}
@@ -175,6 +205,7 @@ body.lb-on::after{opacity:0}
 .swap{animation:swap .7s var(--ease) both}
 @keyframes swap{from{opacity:0;transform:translateY(8px)}}
 .d-actions{display:flex;flex-direction:column;gap:8px}
+.detail > .d-head,.detail > .d-title,.detail > .d-sum,.detail > .d-meta,.detail > .d-actions{flex-shrink:0}
 .btn{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 16px;font:400 11px/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .btn span{transition:transform .45s var(--ease)}
 .btn:hover span{transform:translate(3px,-3px)}
@@ -203,6 +234,7 @@ body.lb-on::after{opacity:0}
 .rd-a,.rd-b{display:flex;flex-direction:column;gap:22px;min-width:0}
 .rd-b{margin-top:auto}
 .rd-sub{margin:-12px 0 0;color:var(--fg-2);font-size:14px;line-height:1.45}
+.rd-desc{margin:0;color:var(--fg);font-size:14px;line-height:1.55;max-width:40ch;text-wrap:pretty}
 .rd-k{margin:0 0 10px;display:flex;justify-content:space-between;gap:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
 .rd-list{list-style:none;margin:0;padding:0}
 .rd-list li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font:400 10px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg-2)}
@@ -235,7 +267,22 @@ body.lb-on::after{opacity:0}
 .tl-bar.now i::after{content:"";position:absolute;right:-1px;top:-3px;bottom:-3px;width:2px;background:var(--accent)}
 .tl-axis{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding-top:8px;border-top:1px solid var(--line);color:var(--fg-3);font-variant-numeric:tabular-nums}
 
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,56px);padding-top:36px;align-items:end}
+.about{padding-top:36px}
+.about-more{margin-top:auto;padding-top:clamp(36px,6vh,64px);display:grid;gap:clamp(28px,4.5vh,48px)}
+.am-block .rd-k{padding-bottom:12px;border-bottom:1px solid var(--line);margin:0}
+.am-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.am-grid li{padding:22px 24px 4px 0;display:grid;gap:10px;align-content:start;border-right:1px solid var(--line)}
+.am-grid li + li{padding-left:24px}
+.am-grid li:last-child{border-right:0;padding-right:0}
+.am-grid .n{color:var(--fg-3)}
+.am-grid h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-.015em;line-height:1.2}
+.am-grid p{margin:0;color:var(--fg-2);font-size:14px;line-height:1.55;max-width:34ch;text-wrap:pretty}
+.am-disc{grid-template-columns:repeat(5,minmax(0,1fr));border-left:1px solid var(--line)}
+.am-disc li,.am-disc li + li,.am-disc li:last-child{padding:18px 20px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .3s}
+.am-disc li:hover{background:var(--bg-raised)}
+.am-cos{list-style:none;margin:0;padding:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 28px}
+.am-cos li{font-size:clamp(16px,1.4vw,20px);font-weight:500;letter-spacing:-.02em;color:var(--fg-2);transition:color .3s}
+.am-cos li:hover{color:var(--fg)}
 .portrait{position:relative;margin:0;max-width:100%;aspect-ratio:530/556;background:var(--bg-raised);overflow:hidden}
 .portrait img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.88);transition:filter .8s var(--ease),transform 1.2s var(--ease)}
 .portrait::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,color-mix(in srgb,var(--bg-stage) 38%,transparent) 2px 3px);transition:opacity .8s}
@@ -558,6 +605,7 @@ html.js .boot{position:fixed;inset:0;z-index:150;display:grid;grid-template-rows
   .v-split .page{min-height:0}
   .rd{border-left:0;border-top:1px solid var(--line);overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding:32px clamp(24px,4.5vw,72px) 56px;max-width:1240px}
   .rd-b{margin-top:0}
+  .am-disc{grid-template-columns:repeat(3,minmax(0,1fr))}
   .exp-row{grid-template-columns:150px minmax(0,1fr);row-gap:6px}
   .exp-row .e-role{grid-column:2}
 }
@@ -568,6 +616,12 @@ html.js .boot{position:fixed;inset:0;z-index:150;display:grid;grid-template-rows
   .side{flex-direction:row;align-items:center;padding:12px max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px));border-right:0;border-bottom:1px solid var(--line);z-index:40}
   .side-top{flex-direction:row;align-items:center;gap:12px;width:100%}
   .mark{width:28px;height:28px}
+  .brand{width:max-content}
+  .brand .mark{display:block}
+  .rail-portrait,.r-mark{display:none}
+  .side-top .ident{order:0}
+  .ri-k{font-size:15px}
+  .ri-p{font-size:14px}
   .name{font-size:15px}
   .role{font-size:11px;margin-top:2px}
   .intro-rail{display:none}
@@ -590,6 +644,11 @@ html.js .boot{position:fixed;inset:0;z-index:150;display:grid;grid-template-rows
   .v-work .d-actions .btn{flex:1;padding:12px 14px}
   .rd{grid-template-columns:minmax(0,1fr);gap:32px;padding:28px max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px))}
   .rd .d-title{font-size:30px}
+  .am-grid{grid-template-columns:minmax(0,1fr)}
+  .am-disc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .am-grid.am-disc li{padding:14px 16px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .am-grid li,.am-grid li + li{padding:18px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .am-cos{gap:8px 24px}
   .idx{display:none}
   .hint{bottom:12px}
   .case{left:0;top:calc(var(--hdr,61px) + env(safe-area-inset-top,0px))}
@@ -689,16 +748,17 @@ html.js .boot{position:fixed;inset:0;z-index:150;display:grid;grid-template-rows
           <rect x="0" y="27" width="5" height="5" fill="currentColor"/><rect x="27" y="27" width="5" height="5" fill="currentColor"/>
           <text x="16" y="19.6" text-anchor="middle" font-size="9.5" letter-spacing=".5" fill="currentColor">EG</text>
         </svg>
+        <span class="rail-portrait"><img class="rail-photo" src="assets/portrait-me.webp" width="1060" height="1112" alt="Edgar Gusila Jr."><span class="nd a"></span><span class="nd b"></span><span class="nd c"></span><span class="nd d"></span></span>
       </a>
       <div class="ident">
         <p class="name">Edgar Gusila Jr.</p>
         <p class="role">UI/UX Designer &amp; Art Director</p>
-        <div class="intro intro-rail"><p>Crafting bold, visual work for screens and brands. Let’s connect and bring ideas to life.</p></div>
+        <div class="intro intro-rail"><p>Crafting bold, clear work for screens and brands. Open to full-time and freelance roles.</p></div>
       </div>
       <button class="menu-btn t-label" id="menuBtn" aria-expanded="false" aria-controls="sideNav"><span id="menuLbl">Menu</span><i aria-hidden="true"></i></button>
     </div>
     <div class="side-nav" id="sideNav">
-      <div class="intro intro-sheet"><p>Crafting bold, visual work for screens and brands. Let’s connect and bring ideas to life.</p></div>
+      <div class="intro intro-sheet"><p>Crafting bold, clear work for screens and brands. Open to full-time and freelance roles.</p></div>
       <div class="clock t-label-s"><span>Davao City, PH</span><b id="clock">--:--</b></div>
       <nav aria-label="Primary">
         <ol class="nav">
@@ -726,6 +786,16 @@ html.js .boot{position:fixed;inset:0;z-index:150;display:grid;grid-template-rows
           <span class="idx t-label" id="idx">01<i>/05</i></span>
         </div>
         <div class="reel" id="reel"></div>
+        <div class="r-mark" id="rMark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="2.5" y="2.5" width="27" height="27" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width=".5"/><rect x="0" y="0" width="5" height="5" fill="currentColor"/><rect x="27" y="0" width="5" height="5" fill="currentColor"/><rect x="0" y="27" width="5" height="5" fill="currentColor"/><rect x="27" y="27" width="5" height="5" fill="currentColor"/><text x="16" y="18.8" text-anchor="middle" font-size="7.5" fill="currentColor" font-family="Switzer, sans-serif">EG</text></svg></div>
+        <div class="r-intro" id="rIntro">
+          <p class="ri-k">Hi, I’m Edgar</p>
+          <h1 class="ri-h">I design clear, usable web and mobile products, and the brands behind them.</h1>
+          <p class="ri-p">UI/UX Designer and Art Director with 7+ years in branding, digital design and esports media. Most recently, I designed web and mobile products for real estate and solar.</p>
+        </div>
+        <div class="r-cue" id="rCue" aria-hidden="true">
+          <span class="t-label-s" id="riCueT">Scroll to view projects</span>
+          <svg width="22" height="28" viewBox="0 0 22 28" fill="none"><path class="chev" d="M2 2.5l9 10 9-10" stroke="currentColor" stroke-width="2.4"/><path class="chev" d="M2 13.5l9 10 9-10" stroke="currentColor" stroke-width="2.4"/></svg>
+        </div>
         <div class="r-head" id="rHead" aria-hidden="true"><p class="t-label-s" id="rHeadK"></p><p class="r-title">Selected work</p></div>
         <div class="fade t"></div><div class="fade b"></div>
         <p class="hint t-label-s" id="hint">Scroll</p>
@@ -747,7 +817,7 @@ html.js .boot{position:fixed;inset:0;z-index:150;display:grid;grid-template-rows
     <section class="view v-split" id="view-experience" data-view="experience" aria-labelledby="h-exp">
       <div class="split-main">
         <div class="page">
-          <header class="p-head" data-r><h2 class="display" id="h-exp">Experience</h2><span class="t-label-s">2019 — Now</span></header>
+          <header class="p-head" data-r><h2 class="display" id="h-exp">Experience</h2><span class="t-label-s">2019 — 2026</span></header>
           <ol class="exp" id="exp"></ol>
         </div>
       </div>
@@ -756,6 +826,7 @@ html.js .boot{position:fixed;inset:0;z-index:150;display:grid;grid-template-rows
           <div class="d-head t-label-s"><span><b id="xNum">01</b> / <span id="xTot">05</span></span><span id="xTag"></span></div>
           <h3 class="d-title" id="xCo"></h3>
           <p class="rd-sub" id="xRole"></p>
+          <p class="rd-desc" id="xDesc" hidden></p>
           <dl class="d-meta t-label-s" id="xMeta"></dl>
           <div id="xWork" hidden><p class="rd-k t-label-s"><span>Work from this role</span></p><ol class="rd-list" id="xWorkList"></ol></div>
         </div>
@@ -775,29 +846,40 @@ html.js .boot{position:fixed;inset:0;z-index:150;display:grid;grid-template-rows
         <div class="page">
           <header class="p-head" data-r><h2 class="display" id="h-about">About</h2><span class="t-label-s">Since 2019</span></header>
           <div class="about">
-            <figure class="portrait" data-r style="--d:1">
-              <img src="assets/portrait-me.webp" width="1060" height="1112" alt="Portrait of Edgar Gusila Jr." loading="lazy" decoding="async">
-              <span class="nd a"></span><span class="nd b"></span><span class="nd c"></span><span class="nd d"></span>
-            </figure>
-            <p class="statement" data-r style="--d:2">I design interfaces and the systems behind them. I started in brand and esports media design in 2019, and today I work on real estate and solar products. <em>Every screen should feel like it belongs to the same product.</em></p>
+            <p class="statement" data-r style="--d:1">I design interfaces and the systems behind them. I started in brand and esports media design in 2019, and most recently I designed web and mobile products for real estate and solar. <em>Every screen should feel like it belongs to the same product.</em></p>
+          </div>
+          <div class="about-more">
+            <div class="am-block" data-r style="--d:2">
+              <p class="rd-k t-label-s"><span>Disciplines</span><span>05</span></p>
+              <ol class="am-grid am-disc">
+                <li><span class="n t-label-s">01</span><h3>UI/UX design</h3></li>
+                <li><span class="n t-label-s">02</span><h3>Product design</h3></li>
+                <li><span class="n t-label-s">03</span><h3>Design systems</h3></li>
+                <li><span class="n t-label-s">04</span><h3>Art direction</h3></li>
+                <li><span class="n t-label-s">05</span><h3>Branding</h3></li>
+              </ol>
+            </div>
+            <div class="am-block" data-r style="--d:3">
+              <p class="rd-k t-label-s"><span>Worked with</span><span>05</span></p>
+              <ul class="am-cos"><li>Sprk</li><li>LuponWXC</li><li>Kuyanic</li><li>Pacific Esports</li><li>Kuyajop Esports</li></ul>
+            </div>
           </div>
         </div>
       </div>
       <aside class="detail rd" aria-label="Profile">
         <div class="rd-a" data-r style="--d:2">
-          <div class="d-head t-label-s"><span>Profile</span><span>Currently</span></div>
-          <h3 class="d-title">Senior Graphic Designer</h3>
-          <p class="rd-sub">Sprk · Aug 2024 — Now</p>
+          <div class="d-head t-label-s"><span>Profile</span><span class="d-av"><span class="av" aria-hidden="true"></span>Open to work</span></div>
+          <h3 class="d-title">Available for UI/UX roles</h3>
+          <p class="rd-sub">Latest: Senior Graphic Designer, Sprk · 2024 — 2026</p>
           <dl class="d-meta t-label-s">
             <div><dt>Based</dt><dd>Davao City, PH</dd></div>
             <div><dt>Practice</dt><dd id="aYears">7 years</dd></div>
             <div><dt>Education</dt><dd>BS IT · DNSC, 2019</dd></div>
             <div><dt>Tools</dt><dd>Figma · Adobe CC</dd></div>
+            <div><dt>Available</dt><dd>Full-time · Freelance</dd></div>
           </dl>
         </div>
         <div class="rd-b" data-r style="--d:3">
-          <div><p class="rd-k t-label-s"><span>Disciplines</span><span>05</span></p>
-            <ol class="rd-list"><li><span class="n">01</span><span>UI/UX design</span></li><li><span class="n">02</span><span>Product design</span></li><li><span class="n">03</span><span>Design systems</span></li><li><span class="n">04</span><span>Art direction</span></li><li><span class="n">05</span><span>Branding</span></li></ol></div>
           <div class="d-actions"><a class="btn primary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
         </div>
       </aside>
@@ -882,17 +964,17 @@ const PROJECTS = [
     gallery:[] },
   { slug:'sprk', title:'Sprk', cat:'Product & marketing design', year:'2024', role:'Senior Graphic Designer', platform:'Web app · Marketing', scope:'UI/UX · Print · Video', url:'',
     sum:'Flyers, ebooks and YouTube thumbnails for Sprk, a solar platform for home inspectors and real estate agents, plus the web app behind it.',
-    meta:[['Years','2024 — Now'],['Role','Senior Graphic Designer'],['Focus','Web app · Marketing']],
+    meta:[['Years','2024 — 2026'],['Role','Senior Graphic Designer'],['Focus','Web app · Marketing']],
     pmeta:true, body:'sprk', hero:false,
     cover:{type:'img',src:'assets/sprk-mockup.webp',w:1920,h:1280,pos:'center',alt:'Sprk agent event flyer on a tablet'},
     gallery:[] },
 ];
 const EXP = [
-  {period:'Aug 2024 — Now', co:'Sprk', tag:'Int.', role:'Senior Graphic Designer', from:[2024,8], to:null, work:[]},
-  {period:'Sep 2024 — Jan 2026', co:'LuponWXC', tag:'', role:'Art Director', from:[2024,9], to:[2026,1]},
-  {period:'Jul 2020 — Aug 2023', co:'Kuyanic', tag:'', role:'Senior Graphic Designer', from:[2020,7], to:[2023,8]},
-  {period:'Dec 2019 — Jul 2020', co:'Pacific Esports', tag:'', role:'Graphic Designer', from:[2019,12], to:[2020,7]},
-  {period:'Jun — Aug 2019', co:'Kuyajop Esports', tag:'', role:'Graphic Designer', from:[2019,6], to:[2019,8]}
+  {period:'Aug 2024 — Nov 2026', co:'Sprk', tag:'Int.', role:'Senior Graphic Designer', from:[2024,8], to:[2026,11], work:['sprk'], desc:'UI/UX and visuals for the Sprk Pro Mobile inspection app and the Sprk Pro Dashboard and marketing site.'},
+  {period:'Sep 2024 — Jan 2026', co:'LuponWXC', tag:'', role:'Art Director', from:[2024,9], to:[2026,1], desc:'Art direction for LuponWXC eSports events, including the Overlays and Key Visuals posters.'},
+  {period:'Jul 2020 — Aug 2023', co:'Kuyanic', tag:'', role:'Senior Graphic Designer', from:[2020,7], to:[2023,8], desc:'Supervised the creative team producing broadcast overlays, hype posters and social media visuals.'},
+  {period:'Dec 2019 — Jul 2020', co:'Pacific Esports', tag:'', role:'Graphic Designer', from:[2019,12], to:[2020,7], desc:'Designed broadcast overlays, hype posters and social media visuals for the team.'},
+  {period:'Jun — Aug 2019', co:'Kuyajop Esports', tag:'', role:'Graphic Designer', from:[2019,6], to:[2019,8], desc:'Broadcast overlays and live-stream graphics, plus posters and social visuals.'}
 ];
 
 const $ = s => document.querySelector(s);
@@ -954,7 +1036,9 @@ $('#dTot').textContent = pad(N); $('#navCount').textContent = pad(N);
 $('#dList').innerHTML = PROJECTS.map((p,i)=>`<li><button type="button" data-i="${i}"><span class="n">${pad(i+1)}</span><span>${esc(p.title)}</span><span>${p.year}</span></button></li>`).join('');
 const listBtns = [...$('#dList').querySelectorAll('button')];
 
-let pos = 0, target = 0, raf = 0, active = -1, H = 325, W = 520;
+let pos = -1, target = -1, raf = 0, active = -2, H = 325, W = 520;
+const rIntro = $('#rIntro'), rMark = $('#rMark'), rCue = $('#rCue');
+let introTop0 = 0, introBase = 0, markTop = 0, cueTop = 0, narrowStage = false, cueOff = false, markOff = false;
 const S1 = .64, S2 = .44;
 let off1 = 0, off2 = 0, off3 = 0, headGap = 32;
 function measure(){
@@ -966,6 +1050,18 @@ function measure(){
   const g = H * .09;
   off1 = H/2 + H*S1/2 + g; off2 = H*S1/2 + H*S2/2 + g; off3 = H*S2 + g;
   if (rHead) headGap = Math.max(24, (r.height/2 - H/2 - rHead.offsetHeight) / 2); // centre the heading in the space above the first card
+  if (rIntro){ // intro sits inside the frame box; mark above it, cue below it
+    narrowStage = narrow;
+    introBase = H/2 + H*.09;                      // top of card 01 when pos = -1
+    const hI = rIntro.offsetHeight, hC = rCue.offsetHeight, hM = rMark.offsetHeight;
+    const boxT = -H/2 - 20, boxB = H/2 + 20, half = r.height/2;
+    introTop0 = Math.max(-half + 16, -hI/2);
+    const above = half + boxT, below = half - boxB;
+    markTop = -half + (above - hM) / 2;
+    markOff = !hM || above < hM + 24 || markTop + hM > introTop0 - 8;
+    cueTop = boxB + (below - hC) / 2;
+    cueOff = below < hC + 20 || cueTop < introTop0 + hI + 12;
+  }
   layout();
 }
 const lerp = (a,b,t) => a + (b-a)*t;
@@ -978,7 +1074,7 @@ function layout(){
     else { y = off1 + off2 + off3 * (x-2); s = S2; o = Math.max(0, .08 - (x-2) * .08); }
     const el = cards[i];
     el.style.transform = `translate3d(0,${(y*sg).toFixed(2)}px,0) scale(${s.toFixed(4)})`;
-    el.style.opacity = o.toFixed(3);
+    el.style.opacity = (o * Math.max(0, Math.min(1, (pos + 1) * 1.25))).toFixed(3);
     el.style.setProperty('--g', Math.min(1, x * 1.4).toFixed(3));
     el.style.zIndex = 100 - Math.round(x * 10);
     el.style.visibility = x > 3.2 ? 'hidden' : 'visible';
@@ -990,10 +1086,24 @@ function layout(){
     const sc = x <= 1 ? lerp(1, S1, x) : x <= 2 ? lerp(S1, S2, x-1) : S2;
     const top = y - H * sc / 2 - headGap;
     rHead.style.transform = `translate3d(-50%,calc(${top.toFixed(2)}px - 100%),0)`;
-    const o = pos > 0 ? Math.max(0, 1 - pos * 1.6) : 1;
+    const o = Math.max(0, 1 - Math.abs(pos) * 1.6);
     rHead.style.opacity = o.toFixed(3); rHead.style.visibility = o < .02 ? 'hidden' : 'visible';
+    if (rIntro){ // intro moves with card 01 and fades as the work comes in
+      const c0 = (y - H * sc / 2) - introBase;
+      rIntro.style.transform = `translate3d(-50%,${(introTop0 + c0).toFixed(2)}px,0)`;
+      rMark.style.transform = `translate3d(-50%,${(markTop + c0).toFixed(2)}px,0)`;
+      rCue.style.transform = `translate3d(-50%,${(cueTop + c0).toFixed(2)}px,0)`;
+      const oi = Math.max(0, Math.min(1, 1 - (pos + 1) * 1.5));
+      rIntro.style.opacity = oi.toFixed(3); rIntro.style.visibility = oi < .02 ? 'hidden' : 'visible';
+      const om = markOff ? 0 : oi, oc = cueOff ? 0 : oi;
+      rMark.style.opacity = om.toFixed(3); rMark.style.visibility = om < .02 ? 'hidden' : 'visible';
+      rCue.style.opacity = oc.toFixed(3); rCue.style.visibility = oc < .02 ? 'hidden' : 'visible';
+      const fo = Math.max(0, Math.min(1, (pos + 1) * 1.6));
+      stage.style.setProperty('--fo', fo.toFixed(3)); stage.style.setProperty('--fh', narrowStage ? fo.toFixed(3) : '1');
+      document.getElementById('hint')?.classList.toggle('at-intro', pos < -.5 && !cueOff);
+    }
   }
-  const a = Math.max(0, Math.min(N-1, Math.round(pos)));
+  const a = pos < -.5 ? -1 : Math.max(0, Math.min(N-1, Math.round(pos)));
   if (a !== active){ active = a; showDetail(a); }
 }
 function tick(){
@@ -1080,29 +1190,55 @@ addEventListener('keydown', e => { if (/^(Arrow|Page|Home|End| )/.test(e.key)) g
   setTimeout(() => { if (!raf && !drag && performance.now() - GL.last > 5000){ glitchRandom(); if (Math.random() < .2) setTimeout(glitchRandom, 1700); } idleGlitch(); }, 6000 + Math.random() * 8000);
 })();
 const kick = () => { if (reduce){ pos = target; layout(); return; } if (!raf){ glitchSoon(); raf = requestAnimationFrame(tick); } };
-const clampT = (t, slack=0) => Math.max(-slack, Math.min(N-1+slack, t));
+const clampT = (t, slack=0) => Math.max(-1-slack, Math.min(N-1+slack, t));
 function go(i, instant){ target = clampT(Math.round(i)); if (instant){ pos = target; layout(); } else kick(); }
 
 /* detail */
+const INTRO = {
+  cat:'<span class="av" aria-hidden="true"></span>Open to work',
+  title:'Available for UI/UX roles',
+  sum:'Full-time or freelance, remote worldwide. Based in Davao City, Philippines (GMT+8).',
+  meta:[['Experience','7+ years'],['Focus','Web · Mobile · Brand'],['Tools','Figma · Adobe CC'],['Latest','Sprk · 2024 — 2026']]
+};
 function showDetail(i){
+  const view = $('#dView'), site = $('#dSite'), cat = $('#dCat');
+  if (i < 0){
+    $('#dNum').textContent = '00';
+    $('#idx').innerHTML = `00<i>/${pad(N)}</i>`;
+    scramble($('#dTitle'), INTRO.title);
+    cat.innerHTML = INTRO.cat; cat.classList.add('d-av');
+    $('#dSum').textContent = INTRO.sum;
+    $('#dMeta').innerHTML = INTRO.meta.map(([k,v])=>`<div><dt>${k}</dt><dd class="t-label">${esc(v)}</dd></div>`).join('');
+    view.href = '#work'; view.innerHTML = 'View work <span aria-hidden="true">↓</span>';
+    site.hidden = false; site.href = '#contact'; site.removeAttribute('target'); site.innerHTML = 'Get in touch <span aria-hidden="true">↗</span>';
+    for (const el of [$('#dSum'), $('#dMeta'), cat]){ el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
+    listBtns.forEach(b => b.setAttribute('aria-current','false'));
+    cards.forEach(c => c.tabIndex = -1);
+    return;
+  }
+  cat.classList.remove('d-av');
+  view.innerHTML = 'View project <span aria-hidden="true">↗</span>';
+  site.setAttribute('target','_blank'); site.innerHTML = 'Visit site <span aria-hidden="true">↗</span>';
   const p = PROJECTS[i];
   $('#dNum').textContent = pad(i+1);
   $('#idx').innerHTML = `${pad(i+1)}<i>/${pad(N)}</i>`;
   scramble($('#dTitle'), p.title);
-  const cat = $('#dCat'); cat.textContent = p.status ? `${p.cat} · ${p.status}` : p.cat;
+  cat.textContent = p.status ? `${p.cat} · ${p.status}` : p.cat;
   $('#dSum').textContent = p.sum;
   $('#dMeta').innerHTML = (p.pmeta ? p.meta : [['Year',p.year],['Role',p.role],['Platform',p.platform],['Scope',p.scope]]).map(([k,v])=>`<div><dt>${k}</dt><dd class="t-label">${esc(v)}</dd></div>`).join('');
   $('#dView').href = '#' + p.slug;
-  const site = $('#dSite'); site.hidden = !p.url; if (p.url) site.href = p.url;
+  site.hidden = !p.url; if (p.url) site.href = p.url;
   for (const el of [$('#dSum'), $('#dMeta'), cat]){ el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
   listBtns.forEach((b,j)=> b.setAttribute('aria-current', j===i ? 'true' : 'false'));
   cards.forEach((c,j)=> c.tabIndex = j===i ? 0 : -1);
 }
 listBtns.forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
+$('#dView').addEventListener('click', e => { if (active < 0){ e.preventDefault(); hideHint(); go(0); } });
+document.querySelector('.brand').addEventListener('click', () => { if (curView === 'work' && !caseOpen) go(-1); });
 
 /* input: wheel */
 const hint = $('#hint');
-if (!finePointer) hint.textContent = 'Swipe';
+if (!finePointer){ hint.textContent = 'Swipe'; $('#riCueT').textContent = 'Swipe up to view projects'; }
 let hinted = false; const hideHint = () => { if (!hinted){ hinted = true; hint.classList.add('gone'); } };
 let wheelLock = 0, snapT = 0;
 $('#view-work').addEventListener('wheel', e => {
@@ -1164,8 +1300,8 @@ addEventListener('keydown', e => {
   const k = e.key;
   if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === 'j'){ e.preventDefault(); hideHint(); go(Math.round(target) + 1); }
   else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp' || k === 'k'){ e.preventDefault(); hideHint(); go(Math.round(target) - 1); }
-  else if (k === 'Home'){ e.preventDefault(); go(0); } else if (k === 'End'){ e.preventDefault(); go(N-1); }
-  else if (k === 'Enter' && e.target === stage){ location.hash = PROJECTS[active].slug; }
+  else if (k === 'Home'){ e.preventDefault(); go(-1); } else if (k === 'End'){ e.preventDefault(); go(N-1); }
+  else if (k === 'Enter' && e.target === stage){ if (active < 0) go(0); else location.hash = PROJECTS[active].slug; }
 });
 
 /* ---------- experience ---------- */
@@ -1189,11 +1325,12 @@ function selectExp(i){
   $('#xTag').textContent = e.to ? `${e.from[0]} — ${e.to[0]}` : 'Current';
   scramble($('#xCo'), e.co);
   $('#xRole').textContent = e.role;
+  const xd = $('#xDesc'); xd.hidden = !e.desc; xd.textContent = e.desc || '';
   $('#xMeta').innerHTML = [['Period',e.period],['Duration',fmtDur(months(e))]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   const w = (e.work||[]).map(sl=>PROJECTS.findIndex(p=>p.slug===sl)).filter(x=>x>-1);
   $('#xWork').hidden = !w.length;
   $('#xWorkList').innerHTML = w.map(k=>`<li><a href="#${PROJECTS[k].slug}"><span class="n">${pad(k+1)}</span><span>${esc(PROJECTS[k].title)}</span><span>↗</span></a></li>`).join('');
-  for (const el of [$('#xRole'), $('#xMeta'), $('#xWork')]){ el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
+  for (const el of [$('#xRole'), $('#xDesc'), $('#xMeta'), $('#xWork')]){ el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
 }
 for (const el of [...expRows, ...tlBars]){
   const i = +el.dataset.i;
