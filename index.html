@@ -466,6 +466,9 @@ body.lb-on::after{opacity:0}
 .s-gal{display:grid;gap:16px}
 .s-row{display:flex;gap:16px;align-items:flex-start}
 .s-row > .c-fig{flex:var(--ar) 1 0;min-width:0;margin:0}
+.s-row.c5{justify-content:center}
+.s-row.c5 > .c-fig{flex:0 0 calc((100% - 64px) / 5)}
+.s-mos.top img{object-position:50% 0}
 .c-zoom{all:unset;box-sizing:border-box;display:block;width:100%;position:relative;cursor:zoom-in;container-type:inline-size;-webkit-tap-highlight-color:transparent}
 .c-zoom img{display:block;width:100%;height:auto}
 .c-zoom:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
@@ -500,6 +503,11 @@ body.lb-on::after{opacity:0}
 .c-row > .c-fig{flex:var(--ar) 1 0;min-width:0}
 .c-row.scale > .c-fig{flex:var(--w) 1 0}
 .c-row.end{align-items:flex-end}
+.c-row.mob > .c-fig{flex:0 1 calc(var(--ar) * var(--h,480px))}
+.smap .sm-pages ol.sub li{border-color:var(--line);color:var(--fg-2)}
+.smap .sm-pages ol.sub::before{border-color:var(--line-strong)}
+.smap .sm-pages ol.sub li::before{display:none}
+.smap .sm-pages ol.sub{gap:12px}
 .c-prob{display:grid;gap:12px;padding-top:20px;border-top:1px solid var(--line)}
 .c-prob.with-fig{grid-template-columns:minmax(0,1fr) 244px;gap:32px;align-items:start}
 .c-txt{display:grid;gap:12px;min-width:0}
@@ -673,6 +681,7 @@ html.js .boot{position:fixed;inset:0;z-index:150;display:grid;grid-template-rows
   .s-row{flex-wrap:wrap;gap:10px}
   .s-row > .c-fig{flex:1 1 100%}
   .s-row > .c-fig.is-p{flex:1 1 calc(50% - 5px)}
+  .s-row.c5 > .c-fig{flex:0 0 calc(50% - 5px)}
   .p-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .p-gal{gap:10px}
   .c-sec > p{font-size:16px}
@@ -698,6 +707,10 @@ html.js .boot{position:fixed;inset:0;z-index:150;display:grid;grid-template-rows
   .c-row.three > .c-fig{flex:1 1 100%}
   .c-row.thumbs > .c-fig{flex:1 1 calc(50% - 6px);max-width:calc(50% - 6px)}
   .c-row.phones6 > .c-fig{flex:1 1 calc(33.33% - 8px);max-width:calc(33.33% - 8px)}
+  .c-row.mob > .c-fig{flex:1 1 calc(50% - 6px);max-width:calc(50% - 6px)}
+  .c-row.mob > .c-fig.is-l{flex:1 1 100%;max-width:none}
+  .c-row.ds3{flex-wrap:nowrap;gap:8px}
+  .c-row.ds3 > .c-fig{flex:1 1 0;max-width:none}
   .c-prob.with-fig{grid-template-columns:minmax(0,1fr);gap:20px}
   .c-prob.with-fig .c-fig{max-width:240px}
   .page{padding:28px max(16px,env(safe-area-inset-left,0px)) 56px max(16px,env(safe-area-inset-right,0px))}
@@ -949,6 +962,13 @@ const PROJECTS = [
     body:'northform',
     hero:{src:'assets/nf-home.webp',w:1440,h:912,alt:'NØRTH FORM home page — Form 001 campaign',cap:'Home — Form 001 campaign'},
     cover:{type:'img',src:'assets/northform-mockup.webp',w:1800,h:1350,pos:'center',alt:'NØRTH FORM home page on a laptop'}, gallery:[] },
+  { slug:'sprk-pro-mobile', title:'Sprk Pro Mobile', cat:'AI inspection app', year:'2026', role:'Senior designer, Sprk', platform:'iOS / Android', scope:'Flows · UI · Prototype', url:'', status:'In development',
+    sum:'Sprk Pro for inspectors on site. Open the home, upload the inspection, and let the assistant draft the energy report.',
+    meta:[['Year','2026'],['Role','Senior designer, Sprk'],['Platform','iOS / Android'],['Status','In development']],
+    proto:[['Mobile prototype','https://www.figma.com/proto/8p9UC3sLgVnDHTCWV3kWoP/SprkWebiste-2.0?node-id=6580-29035&p=f&scaling=scale-down&content-scaling=fixed&page-id=3785%3A4571&starting-point-node-id=6580%3A29035']],
+    body:'sprkmobile',
+    hero:{srcs:['assets/spm-login.webp','assets/spm-dashboard.webp','assets/spm-property.webp','assets/spm-ai-start.webp'],alts:['Login','Dashboard','Property — Home Energy Report','Sprk Inspector Assistant'],cap:'Login · Dashboard · Property · AI assistant'},
+    cover:{type:'img',src:'assets/sprk-mobile-mockup.webp',w:1920,h:1280,pos:'center',alt:'Sprk Pro Mobile dashboard on a phone'}, gallery:[] },
   { slug:'branding', title:'Branding', cat:'Brand identity', year:'2022', role:'Brand designer & art director', platform:'Print + digital', scope:'Logo · Identity · Applications', url:'',
     sum:'Logos, identities and brand applications for clients and my own projects.',
     meta:[['Years','[2022–2026]'],['Role','Brand designer & art director'],['Projects','03'],['Scope','Logo · Identity · Applications']],
@@ -969,7 +989,7 @@ const PROJECTS = [
     gallery:[] },
 ];
 const EXP = [
-  {period:'Aug 2024 — Nov 2026', co:'Sprk', tag:'Int.', role:'Senior Graphic Designer', from:[2024,8], to:[2026,11], work:['sprk'], desc:'UI/UX and visuals for the Sprk Pro Mobile inspection app and the Sprk Pro Dashboard and marketing site.'},
+  {period:'Aug 2024 — Nov 2026', co:'Sprk', tag:'Int.', role:'Senior Graphic Designer', from:[2024,8], to:[2026,11], work:['sprk-pro-mobile','sprk'], desc:'UI/UX and visuals for the Sprk Pro Mobile inspection app and the Sprk Pro Dashboard and marketing site.'},
   {period:'Sep 2024 — Jan 2026', co:'LuponWXC', tag:'', role:'Art Director', from:[2024,9], to:[2026,1], desc:'Art direction for LuponWXC eSports events, including the Overlays and Key Visuals posters.'},
   {period:'Jul 2020 — Aug 2023', co:'Kuyanic', tag:'', role:'Senior Graphic Designer', from:[2020,7], to:[2023,8], desc:'Supervised the creative team producing broadcast overlays, hype posters and social media visuals.'},
   {period:'Dec 2019 — Jul 2020', co:'Pacific Esports', tag:'', role:'Graphic Designer', from:[2019,12], to:[2020,7], desc:'Designed broadcast overlays, hype posters and social media visuals for the team.'},
@@ -1367,6 +1387,7 @@ const HV = {
   'home-value':'assets/hv-home-value.webp','m-marketplace':'assets/hv-m-marketplace.webp','m-sell':'assets/hv-m-sell.webp','m-home-value':'assets/hv-m-home-value.webp'
 };
 const ARW = '<svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M220.24,132.24l-72,72a6,6,0,0,1-8.48-8.48L201.51,134H40a6,6,0,0,1,0-12H201.51L139.76,60.24a6,6,0,0,1,8.48-8.48l72,72A6,6,0,0,1,220.24,132.24Z"/></svg>';
+const dsRow = (pre, name) => `<div class="c-row ds3" data-r>${[['color','Color'],['type','Typography'],['icons','Icons']].map(([k,cap]) => `<figure class="c-fig" style="--ar:0.7723;--w:1920"><div class="c-shot"><img src="assets/${pre}-ds-${k}.webp" width="1920" height="2486" alt="${name} design system — ${cap}" loading="lazy" decoding="async"></div><figcaption class="t-label-s"><span>${cap}</span></figcaption></figure>`).join('')}</div>`;
 function havenlyBody(){
   const fig = (k, w, h, cap) => `<figure class="c-fig${k.startsWith('m-')?' is-m':''}" style="--ar:${(w/h).toFixed(4)};--w:${w}"><div class="c-shot"><img src="${HV[k]}" width="${w}" height="${h}" alt="Havenly — ${esc(cap)}" loading="lazy" decoding="async"></div><figcaption class="t-label-s"><span>${esc(cap)}</span></figcaption></figure>`;
   const row = (cls, ...f) => `<div class="c-row ${cls}" data-r>${f.join('')}</div>`;
@@ -1427,6 +1448,7 @@ function havenlyBody(){
   ${row('thumbs phones6', fig('m-property',390,844,'Property'), fig('m-schedule',390,698,'Schedule a tour'), fig('m-sort',390,385,'Sort sheet'), fig('m-gate',390,440,'Sign-in gate'), fig('m-sell',390,844,'Valuation map'), fig('m-home-value',390,844,'Home value'))}
   ${sec('07 — Visual system', lead('Calm and editorial: large architectural photography, warm neutrals and a single muted green for action, so the homes stay the focus.')
     + dl([['Color','Muted green for action, deep charcoal for text and dark bands, off-white and warm gray surfaces, plus success, warning and error. All stored as Figma variables.'],['Type','Geist in one named scale — Display, H1–H5, Body, Label, Caption. Prices and key numbers use heading styles so they read at a glance.'],['Components','Property card, compare tray, tour modal, auth modal, bottom nav and drawer — same names and states on web and mobile. 8-point spacing; status is never colour-only.']]))}
+  ${dsRow('hv','Havenly')}
   ${sec('08 — Testing &amp; iteration', lead('No moderated tests yet. These issues came from walking the prototype through four realistic tasks; each needs confirming with real users.')
     + grp('Test scenarios', `<ol class="c-ins c-scn">${['“Find 3 homes under $420K in Maple Ridge and compare them.”','“You can’t make Saturday’s tour — move it to Monday.”','“You’re not signed in. Ask the agent a question about 148 Fernwood Ln.”','“Find out what your home might sell for.”'].map((x,i)=>`<li><span class="t-label">${num(i)}</span><p>${x}</p></li>`).join('')}</ol>`)
     + `<div class="c-prob"><span class="t-label-s acc">Problem 01</span><h4>Comparing saved homes on a phone</h4>${dl([['Issue','The table carried over from desktop showed the home and about one other column at 390px. Comparing price changes meant swiping row by row.'],['Change','A compact list: photo, address, price with change, specs, status and saved date in each row. Sorting moved to a bottom sheet; selecting homes reveals a sticky compare bar.'],['Result','Everything is visible without horizontal scrolling, and compare appears exactly when it’s relevant.']],'w64')}</div>`
@@ -1497,9 +1519,9 @@ function northformBody(){
   ${row('thumbs', fig('bag-empty','Empty bag'), fig('e404','404'))}
   ${row('thumbs phones6', fig('m-home','Home'), fig('m-menu','Menu drawer'), fig('m-filter','Filter sheet'), fig('m-product','Product'), fig('m-co-info','Checkout summary'))}
   ${sec('07 — Visual system', lead('Black and white only, like a technical label or a catalogue. There is no accent colour, so product photography and edition numbers carry the brand. Square corners, thin rules, generous whitespace.')
-    + fig('ds','Colour primitives and semantic tokens')
     + dl([['Tokens','52 variables in three collections. Semantic tokens point to primitives, so a value changes in one place.'],['Type','Geist for display and body, Geist Mono for labels and data — 16 styles. 4px spacing scale; square corners.'],['Components','27 sets with interactions built in, and Phosphor icons sized to the text beside them.']])
     + `<div class="c-note"><span class="t-label-s">Accessibility</span><p>Contrast checked against WCAG 2.2: primary and secondary text pass AA; tertiary text and input borders fall short and are on the fix list.</p></div>`)}
+  ${dsRow('nf','NØRTH FORM')}
   ${sec('08 — Testing &amp; iteration', lead('No moderated tests yet. Improvements came from design reviews and heuristic checks against Nielsen’s heuristics, then an audit of every prototype interaction on both breakpoints.')
     + grp('Planned beta scenarios', `<ol class="c-ins c-scn">${['“Buy the Form 001 Tee in black in your size, and pay with Afterpay.”','“Your order shipped yesterday. Find out when it arrives, without logging in.”','“Your size is sold out. What would you do?”','“Return one item from a past order and buy the hoodie again.”','“You forgot your password. Get back into your account.”'].map((x,i)=>`<li><span class="t-label">${num(i)}</span><p>${x}</p></li>`).join('')}</ol>`)
     + prob('01','The Shop grid was hard to scan and compare',[['Issue','Many cards reused the same or near-identical photos, and an editorial tile broke row 2 of the grid. Variations couldn’t be told apart at a glance (recognition rather than recall).'],['Change','A product imagery board with 896 × 1120 shots of every product, colourway and view. Every card, gallery and bag line now shows a distinct view; the editorial tile became a product card.'],['Result','Each card carries unique information, the grid scans in one even pattern, and colour and print differences show before opening a product.']]))}
@@ -1508,6 +1530,64 @@ function northformBody(){
   ${sec('09 — Outcome', lead('A complete, clickable webstore prototype ready for beta testing, covering eight end-to-end journeys from discovery to returns on one design system.')
     + `<div class="c-stats">${[['41','Desktop screens'],['45','Mobile screens'],['1,466','Prototype interactions'],['27','Component sets']].map(([n,l])=>`<div><b>${n}</b><span class="t-label-s">${l}</span></div>`).join('')}</div>`
     + `<div class="c-lists">${[['Metrics to track',['Add-to-bag rate on Product','Checkout completion, mobile vs desktop','Notify me sign-ups per sold-out size']],['Learnings',['The system pays off late: re-imaging every card and moving the brand to Australia were quick.','Content is interface — a caption listing three cities read as store locations.','Label research claims: what was checked vs what is assumed.']],['Next',['Edition count on product cards, and a waitlist for sold-out sizes','A compact “Made in Porto” block on Product','Review the $250 free-shipping threshold']]].map(([h,items])=>`<div><p class="t-label-s c-k">${h}</p><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`)}`;
+}
+
+/* ---------- Sprk Pro Mobile case study (mirrors Figma: Desktop — Case study (Sprk Pro Mobile)) ---------- */
+const SPM = {homes:[430,932],'inspection-hub':[430,615],'report-switcher':[400,558],'first-ai':[430,932],'first-manual':[430,932],upload:[430,932],'energy-form':[430,932],analyzing:[430,932],'scan-complete':[430,932],configure:[430,368],'web-report':[430,932],'reports-tab':[430,932],'t-login':[430,932],onboarding:[430,932],plan:[430,932],'t-dashboard':[430,932],'add-property':[430,932],'solar-form':[430,932],calendar:[430,932],academy:[430,932],certificate:[430,932],'password-changed':[430,932],'stop-analysis':[400,298],'in-progress':[400,319]};
+function sprkMobileBody(){
+  const fig = (k, cap) => { const [w,h] = SPM[k]; return `<figure class="c-fig${h>w?' is-m':' is-l'}" style="--ar:${(w/h).toFixed(4)};--w:${w}"><div class="c-shot"><img src="assets/spm-${k}.webp" width="${w}" height="${h}" alt="Sprk Pro Mobile — ${esc(cap)}" loading="lazy" decoding="async"></div><figcaption class="t-label-s"><span>${esc(cap)}</span></figcaption></figure>`; };
+  const row = (cls, ...f) => `<div class="c-row ${cls}" data-r>${f.join('')}</div>`;
+  const sec = (label, inner) => `<section class="c-sec" data-r><h3 class="t-label-s">${label}</h3><div class="c-body">${inner}</div></section>`;
+  const lead = t => `<p class="c-lead">${t}</p>`;
+  const grp = (k, inner) => `<div class="c-grp"><p class="t-label-s c-k">${k}</p>${inner}</div>`;
+  const dl = (rows, cls='') => `<dl class="c-dl ${cls}">${rows.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+  const dec = (n, t, b) => `<section class="c-sec" data-r><h3 class="t-label-s">Decision ${n}</h3><div class="c-body c-dec"><h2>${t}</h2><p>${b}</p></div></section>`;
+  const num = i => pad(i+1);
+  const ol = (pages, cls='') => `<ol${cls?` class="${cls}"`:''}>${pages.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  const SM = [
+    ['Sign in', [['Login','Forgot password','Sign up','Onboarding']], ''],
+    ['Dashboard', [['Notifications','Set-up progress','Tour me','Live events','Calendar']], ''],
+    ['Homes', [['First report','Upload','Sam analysis','Review','Web / PDF report'],['Homes &amp; map','Property hub','Energy form','AI solar inspection','Solar form']], 'on seq wrap'],
+    ['Add property', [['Map','Address','Client information']], 'seq'],
+    ['Reports', [['Report list','Web / PDF report']], ''],
+    ['Academy', [['Courses','Overview','Lessons','Final exam','Result','Certificate']], 'seq'],
+    ['Account', [['Profile','Help &amp; support','Billing','My network','My team','Integration']], ''] ];
+  const sitemap = `<figure class="c-fig" data-r><div class="smap-wrap"><div class="smap top" style="--root-t:130.8px;--acc-h:0px">
+      <span class="sm-root">Sprk Pro</span>
+      <div class="sm-rows">${SM.map(([a, lines, cls]) => `<div class="sm-row ${cls}"><span class="sm-area">${a}</span>${lines.length>1?`<div class="sm-pages">${lines.map((l,j)=>ol(l, j?'sub':'')).join('')}</div>`:ol(lines[0])}</div>`).join('')}</div>
+    </div>
+    <div class="sm-key t-label-s"><span><i class="k-acc"></i>Core journey — AI energy report</span><span>${ARW}Steps in order</span><span><i class="k-line"></i>Grouped pages</span></div></div>
+    <figcaption class="t-label-s"><span>Sitemap — 7 areas, 36 pages</span></figcaption></figure>`;
+  return `
+  ${sec('01 — Overview', dl([
+      ['Problem','On site, inspectors have one hand free and a few minutes, yet they need to turn a home inspection into a Home Energy or Solar Inspection Report for their client.'],
+      ['Role','Senior designer at Sprk — user flows, UI and the clickable prototype for the inspector app on iOS.'],
+      ['Approach','A single focus per screen, and an AI path as short as the manual one: Sam, the AI assistant, drafts the report from an uploaded inspection for the inspector to check.'],
+      ['Result','246 screens and modals in 37 flow sections, wired into a clickable prototype with 2,600+ interactions. In development.']]))}
+  ${sec('02 — Goals', `<ol class="c-goals">${['Make the AI path as short as the manual one.','Keep one focus per screen, for one-handed use on site.','Show where each home stands on its first screen.','Deliver every report as a web page or a PDF.'].map((g,i)=>`<li><span class="t-label">${num(i)}</span><p>${g}</p></li>`).join('')}</ol>`)}
+  ${sec('03 — Structure &amp; flows', lead('Organized around a bottom tab bar — Dashboard, Homes, Reports and Academy — with a centre button to add a property, and notifications and account settings in the top bar.'))}
+  ${sitemap}
+  ${sec('Navigation &amp; journeys',
+      grp('Navigation', `<p class="c-p">Mobile only: a bottom tab bar (Dashboard, Homes, Reports, Academy) with a centre + to add a property. Notifications and account settings sit in the top bar; notes, documents, photos and the report switcher open as sheets over a property.</p>`)
+    + grp('Core journey — AI energy report', `<div class="c-steps">${[['Home','Open the property from Homes or the dashboard.'],['Choose','AI-powered, or a manual energy assessment.'],['Upload','Add the inspection report PDF, or paste its link.'],['Analyze','Sam reads the report; minimize it and keep working.'],['Review','Check what Sam found and edit the analysis.'],['Share','Open the web or PDF report and send it.']].map(([a,b],i)=>`<div><h4><span>${num(i)}</span>${a}</h4><p>${b}</p></div>`).join('')}</div>`)
+    + grp('Ten more flows in the prototype', `<div class="c-flows">${['Manual energy assessment','AI solar inspection','Solar inspection form','Add property','Sign up &amp; onboarding','Forgot password','Certification set-up','Academy course &amp; exam','Live events &amp; calendar','Account &amp; billing'].map(x=>`<span class="chip">${x}</span>`).join('')}</div>`))}
+  ${sec('04 — Design decisions', lead('Every decision follows the brief: one focus per screen, and an AI path as short as the manual one.'))}
+  ${dec('01','Home at a glance','Lead status, contact details and report progress sit on the first screen of each property, and one switcher moves between its Energy, Inspection, Listing and Appraisal reports.')}
+  ${row('mob', fig('homes','Homes'), fig('inspection-hub','Property — Solar Inspection Report'), fig('report-switcher','Report switcher'))}
+  ${dec('02','Two ways in','The first-report screen puts the AI-powered upload and the manual energy assessment side by side. Both end in the same Sprk report.')}
+  ${row('mob', fig('first-ai','First report — AI-powered'), fig('first-manual','First report — manual'), fig('upload','Upload inspection report'), fig('energy-form','Energy assessment form'))}
+  ${dec('03','A calm AI flow','Upload, analyze, review — one step per screen, with a clear note to check the result. Sam flags what it isn’t sure of, and the analysis can be minimized while the inspector keeps working.')}
+  ${row('mob" style="--h:440px', fig('analyzing','Analyzing document'), fig('scan-complete','What Sam detected'), fig('configure','Edit a flagged item'))}
+  ${dec('04','Share the result','Finished reports open as a web page or a PDF, and every report stays under Reports to view, share or download.')}
+  ${row('mob', fig('web-report','Sprk Report — web'), fig('reports-tab','Reports'))}
+  ${sec('05 — Also designed', lead('Onboarding, dashboard, forms, events and training, plus key states, on the same system.'))}
+  ${row('thumbs phones6', fig('t-login','Login'), fig('onboarding','Onboarding steps'), fig('plan','Plan'), fig('t-dashboard','Dashboard'), fig('add-property','Add property'), fig('solar-form','Solar inspection form'))}
+  ${row('thumbs phones6', fig('calendar','Live events calendar'), fig('academy','Sprk Academy'), fig('certificate','Certificate'), fig('password-changed','Password changed'), fig('stop-analysis','Stop analysis'), fig('in-progress','Analysis in progress'))}
+  ${sec('06 — Visual system', lead('Dark teal for actions and headers, green for completed and AI states, on white and light-grey surfaces.')
+    + dl([['Color','Three brand colours — dark teal #115056, teal #147E6C and green #30C558 — plus two gradients, seven neutrals, and red and orange for alerts and pending states.'],['Type','Inter in named mobile styles — Mobile H1–H4, Card Title, Card Body, Subtitle and Button.'],['Components','Bottom nav, report-type tabs, status chips, progress rings, bottom sheets and AI progress states, shared across all flows.']]))}
+  ${dsRow('spm','Sprk Pro Mobile')}
+  ${sec('07 — Outcome', lead('The inspector app is in development; the full flow is designed and wired as one clickable prototype.')
+    + `<div class="c-stats">${[['246','Screens and modals'],['37','Flow sections'],['2.6K','Prototype interactions'],['4','Report types']].map(([n,l])=>`<div><b>${n}</b><span class="t-label-s">${l}</span></div>`).join('')}</div>`)}`;
 }
 
 const ZOOM_IN = '<svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M150,112a6,6,0,0,1-6,6H118v26a6,6,0,0,1-12,0V118H80a6,6,0,0,1,0-12h26V80a6,6,0,0,1,12,0v26h26A6,6,0,0,1,150,112Zm78.24,116.24a6,6,0,0,1-8.48,0l-51.38-51.38a86.15,86.15,0,1,1,8.48-8.48l51.38,51.38A6,6,0,0,1,228.24,228.24ZM112,186a74,74,0,1,0-74-74A74.09,74.09,0,0,0,112,186Z"/></svg>';
@@ -1536,6 +1616,15 @@ function postersBody(){
   return `<section class="p-gal" data-r>${PS_ROWS.map(r => r.length === 1 ? tile(r[0], true) : `<div class="p-row">${r.map(k => tile(k)).join('')}</div>`).join('')}</section>`;
 }
 const SP = {
+  'as-1':['assets/sp-as-1.webp',621,1344,"App Store — Sprk for Professionals"],
+  'as-2':['assets/sp-as-2.webp',621,1344,"App Store — Everything you need in one place"],
+  'as-3':['assets/sp-as-3.webp',621,1344,"App Store — Energy reports, made smarter"],
+  'as-4':['assets/sp-as-4.webp',621,1344,"App Store — Smart inspection photo scanning"],
+  'as-5':['assets/sp-as-5.webp',621,1344,"App Store — Your home, all in one view"],
+  'as-6':['assets/sp-as-6.webp',621,1344,"App Store — Energy report, ready to share"],
+  'as-7':['assets/sp-as-7.webp',621,1344,"App Store — Learn, train and get certified"],
+  'as-8':['assets/sp-as-8.webp',621,1344,"App Store — Support at your fingertips"],
+  'as-9':['assets/sp-as-9.webp',621,1344,"App Store — Help when you need it"],
   'en-01':['assets/sp-en-01.webp',1920,911,"Sprk Inspector Assistant — start"],
   'en-02':['assets/sp-en-02.webp',1920,911,"Upload a report or paste a link"],
   'en-03':['assets/sp-en-03.webp',1920,911,"File upload"],
@@ -1616,6 +1705,7 @@ const SP = {
   'th-yt-8':['assets/sp-th-yt-8.webp',1920,1080,"YouTube — Selling a solar home: what to know first"]
 };
 const SP_SECTIONS = [
+  ['App Store screenshots','Sprk Pro Mobile · iOS', [['as-1','as-2','as-3','as-4','as-5'],['as-6','as-7','as-8','as-9']], {cols:5}],
   ['Sprk Pro dashboard','Web app · Inspectors & agents', [['dash-home'],['dash-transaction','dash-analytics'],['dash-reports','dash-listing','dash-requests'],['dash-academy','dash-resources','dash-integrations']]],
   ['AI Energy Report','Flow · States', [['en-01','en-02'],['en-03','en-04','en-05'],['en-06','en-07','en-08'],['en-09','en-10']]],
   ['AI Solar Inspection','Web app', [['in-01','in-02'],['in-03','in-05','in-06'],['in-07','in-08','in-09'],['in-10','in-11','in-12'],['in-13','in-14','in-15'],['in-16','in-17','in-18']]],
@@ -1624,23 +1714,24 @@ const SP_SECTIONS = [
   ['Ebooks','Guides for agents & homeowners', [['ebook-home','ebook-deal','ebook-inspection']]],
   ['Course & YouTube thumbnails','Sprk Academy · YouTube', [['th-fg-1','th-fg-2'],['th-fg-3','th-fg-4','th-fg-5'],['th-in-1','th-in-2'],['th-in-3','th-in-4','th-in-5'],['th-in-6','th-in-7','th-in-8'],['th-sd-1','th-sd-2','th-sd-3'],['th-sd-4','th-sd-5','th-sd-6'],['th-yt-1','th-yt-2'],['th-yt-3','th-yt-4','th-yt-5'],['th-yt-6','th-yt-7','th-yt-8']]] ];
 const SP_ALB = [ // cover, unit, group — same order as SP_SECTIONS
+  ['as-1','screenshots','Marketing design',['as-1','as-3','as-5','as-7'],'top'],
   ['dash-home','screens','Product design'],['en-01','screens','Product design'],['in-01','screens','Product design'],['onb-role','screens','Product design'],
   ['fly-ai','flyers','Marketing design'],['ebook-home','ebooks','Marketing design'],['th-sd-1','thumbnails','Marketing design',['th-sd-1','th-in-1','th-yt-5','th-fg-1']] ];
 function sprkBody(){
   const tile = k => { const [src,w,h,cap] = SP[k]; return `<figure class="c-fig${h>w?' is-p':''}" style="--ar:${(w/h).toFixed(4)}"><div class="c-shot"><button class="c-zoom" type="button" data-cap="${esc(cap)}" aria-label="Enlarge: ${esc(cap)}"><img src="${src}" width="${w}" height="${h}" alt="Sprk — ${esc(cap)}" loading="lazy" decoding="async"><span class="zh t-label-s">${ZOOM_IN}<span class="t">Enlarge</span></span></button></div></figure>`; };
   const count = i => SP_SECTIONS[i][2].flat().length;
   const mosaic = i => { const ks = SP_SECTIONS[i][2].flat(), n = ks.length, show = SP_ALB[i][3] || ks.slice(0, 4), unit = SP_ALB[i][1];
-    return `<button class="s-mos n${Math.min(n,4)}" type="button" data-album="${i}" aria-label="Open ${esc(SP_SECTIONS[i][0])}, ${n} ${unit}">${show.map((k, j) => { const [src,w,h] = SP[k];
+    return `<button class="s-mos n${Math.min(n,4)}${SP_ALB[i][4] ? ' ' + SP_ALB[i][4] : ''}" type="button" data-album="${i}" aria-label="Open ${esc(SP_SECTIONS[i][0])}, ${n} ${unit}">${show.map((k, j) => { const [src,w,h] = SP[k];
       return `<span class="s-tile t${j+1}"><img src="${src}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">${j === 3 && n > 4 ? `<span class="s-more">+${n-4} ${unit}</span>` : ''}</span>`; }).join('')}</button>`; };
   const cat = i => `<div class="s-cat"><div class="s-ct"><span class="t-label-s acc">${pad(i+1)}</span><h2>${SP_SECTIONS[i][0]}</h2><span class="t-label-s s-m">${pad(count(i))} ${SP_ALB[i][1]} · ${SP_SECTIONS[i][1]}</span></div>${mosaic(i)}</div>`;
   const groups = ['Marketing design', 'Product design'];
   const grid = `<div class="s-index">${groups.map(g => { const ids = SP_ALB.map((a,i) => a[2] === g ? i : -1).filter(i => i > -1);
     return `<div class="s-grp"><p class="t-label-s s-gh">${g}<span>${pad(ids.length)} categories</span></p>${ids.map(cat).join('')}</div>`; }).join('')}</div>`;
   const N = SP_SECTIONS.length;
-  const detail = SP_SECTIONS.map(([t, m, rows], i) => `<div class="s-detail" data-cat="${i}" hidden>
+  const detail = SP_SECTIONS.map(([t, m, rows, o], i) => `<div class="s-detail" data-cat="${i}" hidden>
     <button class="s-back t-label-s" type="button" data-album-back>${ARL}<span>All categories</span></button>
     <div class="b-head"><span class="t-label-s acc">${pad(i+1)}</span><h2>${t}</h2><span class="t-label-s b-m">${pad(count(i))} ${SP_ALB[i][1]} · ${m}</span></div>
-    <div class="s-gal">${rows.map(r => `<div class="s-row">${r.map(tile).join('')}</div>`).join('')}</div>
+    <div class="s-gal">${rows.map(r => `<div class="s-row${o && o.cols ? ' c' + o.cols : ''}">${r.map(tile).join('')}</div>`).join('')}</div>
     <div class="s-pager"><button class="s-pg t-label-s" type="button" data-album="${(i+N-1)%N}">${ARL}<span>${SP_SECTIONS[(i+N-1)%N][0]}</span></button><button class="s-pg t-label-s" type="button" data-album="${(i+1)%N}"><span>${SP_SECTIONS[(i+1)%N][0]}</span>${ARW}</button></div>
   </div>`).join('');
   return `<section class="s-album" data-r>${grid}${detail}</section>`;
@@ -1648,14 +1739,16 @@ function sprkBody(){
 const caseEl = $('#case'), cBody = $('#cBody');
 let caseOpen = false, closeT = 0;
 function figure(g){ return `<figure class="c-fig" data-r><div class="c-shot"><img src="${g.src}" width="${g.w}" height="${g.h}" alt="${esc(g.alt)}" loading="lazy" decoding="async"></div><figcaption class="t-label-s"><span>${esc(g.cap)}</span></figcaption></figure>`; }
+function phonesFig(h){ return `<figure class="c-fig" data-r><div class="c-phones" style="grid-template-columns:repeat(${h.srcs.length},minmax(0,1fr))">${h.srcs.map((s,j)=>`<img src="${s}" width="430" height="932" alt="${esc(h.alts[j]||'')}" loading="lazy" decoding="async">`).join('')}</div><figcaption class="t-label-s"><span>${esc(h.cap)}</span></figcaption></figure>`; }
 function renderCase(i){
   const p = PROJECTS[i], next = PROJECTS[(i+1)%N];
   const c = p.cover;
   let hero;
   if (p.hero === false) hero = '';
+  else if (p.hero && p.hero.srcs) hero = phonesFig(p.hero);
   else if (p.hero) hero = figure(p.hero);
   else if (c.type === 'img') hero = figure({src:c.src,w:c.w,h:c.h,alt:c.alt,cap:p.title});
-  else if (c.type === 'phones') hero = `<figure class="c-fig" data-r><div class="c-phones">${c.srcs.map((s,j)=>`<img src="${s}" width="430" height="932" alt="${['Home record screen','AI report start screen','Analysis complete screen'][j]}" loading="lazy" decoding="async">`).join('')}</div><figcaption class="t-label-s"><span>Home · Generate AI report · Analysis complete</span></figcaption></figure>`;
+  else if (c.type === 'phones') hero = phonesFig({srcs:c.srcs, alts:['Home record screen','AI report start screen','Analysis complete screen'], cap:'Home · Generate AI report · Analysis complete'});
   else hero = `<figure class="c-fig" data-r><div class="c-shot c-type"><div class="nf"><span class="nf-k">Webstore</span><span class="nf-y">${p.year}</span><b class="nf-w">NØRTH FORM</b></div></div><figcaption class="t-label-s"><span>Wordmark · black and white only</span><span>${p.status||''}</span></figcaption></figure>`;
   const gal = p.gallery.map(figure);
   cBody.innerHTML = `
@@ -1667,7 +1760,7 @@ function renderCase(i){
       ${p.proto ? `<div class="c-links" data-r style="--d:4">${p.proto.map(([l,u],k)=>`<a class="btn ${k?'ghost':'primary'}" href="${u}" target="_blank" rel="noopener">${l} <span aria-hidden="true">↗</span></a>`).join('')}</div>` : ''}
     </header>
     ${hero}
-    ${p.body === 'havenly' ? havenlyBody() : p.body === 'northform' ? northformBody() : p.body === 'branding' ? brandingBody() : p.body === 'posters' ? postersBody() : p.body === 'sprk' ? sprkBody() : `
+    ${p.body === 'havenly' ? havenlyBody() : p.body === 'northform' ? northformBody() : p.body === 'branding' ? brandingBody() : p.body === 'posters' ? postersBody() : p.body === 'sprk' ? sprkBody() : p.body === 'sprkmobile' ? sprkMobileBody() : `
     <section class="c-sec" data-r><h3 class="t-label-s">Brief</h3><p>${esc(p.brief)}</p></section>
     ${gal[0]||''}
     <section class="c-sec" data-r><h3 class="t-label-s">What I designed</h3><ul class="c-points">${p.points.map(([b,t])=>`<li><span><b>${esc(b)}.</b> ${esc(t)}</span></li>`).join('')}</ul></section>
