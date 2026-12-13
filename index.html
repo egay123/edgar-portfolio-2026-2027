@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Edgar Gusila Jr. — UI/UX Designer & Art Director">
 <meta property="og:description" content="Edgar Gusila Jr. — UI/UX Designer & Art Director. Case studies in product, web and brand design.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e0e0e'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23e8e6e0' stroke-width='2'/%3E%3Ctext x='32' y='40' font-family='monospace' font-size='20' fill='%23e8e6e0' text-anchor='middle'%3EEG%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/ICHI%20LOGO.svg">
 <title>Edgar Gusila Jr. — UI/UX Designer & Art Director</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,11 +126,10 @@ body.lb-on::after{opacity:0}
 .r-title{margin:0;font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;color:var(--fg)}
 .r-intro{position:absolute;left:50%;top:50%;z-index:3;width:min(100% - 48px, calc(var(--cw) + 8px));display:grid;justify-items:center;gap:0;text-align:center;pointer-events:none;will-change:transform,opacity}
 .ri-k{margin:0;color:var(--fg-2);font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.2}
-.ri-h{margin:clamp(18px,calc(var(--cw) * .05),28px) 0 clamp(20px,calc(var(--cw) * .056),30px);font-size:clamp(26px,calc(var(--cw) * .094),56px);font-weight:500;letter-spacing:-.035em;line-height:.94;color:var(--fg);text-wrap:balance}
+.ri-h{margin:clamp(18px,calc(var(--cw) * .05),28px) 0 clamp(20px,calc(var(--cw) * .056),30px);font-size:clamp(26px,calc(var(--cw) * .094),56px);font-weight:500;letter-spacing:-.035em;line-height:1.06;color:var(--fg);text-wrap:balance}
 .ri-p{margin:0;max-width:calc(var(--cw) - 24px);color:var(--fg-2);font-size:15px;line-height:1.5;letter-spacing:-.005em;text-wrap:pretty}
 .r-mark,.r-cue{position:absolute;left:50%;top:50%;z-index:3;pointer-events:none;will-change:transform,opacity}
-.r-mark{width:62px;height:62px;color:var(--fg)}
-.r-mark svg{display:block;width:100%;height:100%}
+.r-mark{width:84px;height:44px;background:var(--accent);-webkit-mask:url("assets/ICHI%20LOGO.svg") center/contain no-repeat;mask:url("assets/ICHI%20LOGO.svg") center/contain no-repeat}
 .r-cue{display:grid;justify-items:center;gap:12px;color:var(--fg-2);white-space:nowrap}
 .r-cue svg{display:block;overflow:visible}
 .r-cue .chev{opacity:.2;animation:cueChev 1.6s linear infinite}
@@ -786,7 +785,7 @@ html.js .boot{position:fixed;inset:0;z-index:150;display:grid;grid-template-rows
           <span class="idx t-label" id="idx">01<i>/05</i></span>
         </div>
         <div class="reel" id="reel"></div>
-        <div class="r-mark" id="rMark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="2.5" y="2.5" width="27" height="27" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width=".5"/><rect x="0" y="0" width="5" height="5" fill="currentColor"/><rect x="27" y="0" width="5" height="5" fill="currentColor"/><rect x="0" y="27" width="5" height="5" fill="currentColor"/><rect x="27" y="27" width="5" height="5" fill="currentColor"/><text x="16" y="18.8" text-anchor="middle" font-size="7.5" fill="currentColor" font-family="Switzer, sans-serif">EG</text></svg></div>
+        <div class="r-mark" id="rMark" aria-hidden="true"></div>
         <div class="r-intro" id="rIntro">
           <p class="ri-k">Hi, I’m Edgar</p>
           <h1 class="ri-h">I design clear, usable web and mobile products, and the brands behind them.</h1>
